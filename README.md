@@ -12,8 +12,8 @@ Typical prompts:
 
 - Can “always write it down” create the confusion it tries to prevent?
 - Does this approval-before-send check still pass when the agent sends without approval?
-- Write behaviour-driven tests for the causal-epistemics skill that catch regressions in its output form.
-- Generate tests that isolate whether a skill actually follows its own causal constraint.
+- Write behaviour-driven evals for another skill so that the protected behaviour is isolated by construction.
+- Generate an eval for the skill-creator skill that catches a regression in its output format.
 
 ## Flow
 

@@ -34,13 +34,16 @@ If none: current evidence isolates the protected effect.
 If exists: observables insufficient.
 ```
 
-## Test Generation Form
+## Eval Generation Form
 
 ```
-Protected behaviour: [causal effect]
-Degrading intervention: do([specific action that breaks the behaviour])
-Distinguishing observable: [what differs between do(healthy) and do(degraded)]
-Test: [prompt or input that triggers the skill] → expect [observable only under healthy]
+Target skill: [name]
+Protected behaviour: [causal effect the skill must produce]
+Analysis: [what the skill changes that a non-skill does not]
+Degrading intervention: do([smallest change that breaks the protected behaviour])
+Distinguishing observable: [difference that appears only under the intervention]
+Eval: [exact prompt] → expect [observable only when healthy]
+Epistemic status: If this eval must be executed to confirm reliability, the analysis is incomplete.
 ```
 
-A test is valid only if the degrading intervention is the smallest one that still produces a different observable.
+The eval is reliable only when the distinguishing observable is entailed by the causal structure. Execution is diagnostic of incomplete analysis, not of the skill.

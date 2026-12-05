@@ -7,7 +7,7 @@ VALID_PATTERNS = [
     r"^DAG:\n- Action licensed by principle: .+\n- Change produced: .+\n- Feedback into future application: .+\n\nIntervention that isolates the destroyer:\ndo\(.+\) vs do\(not .+\) changes .+\n\nCounterforce that interrupts harmful path while preserving benefit:\n.+$",
     r"^No causal path identified\.\nVariables examined: .+\nNo intervention found that alters conditions or effectiveness of the principle\.$",
     r"^Observables: .+\nSmallest intervention that makes degraded behaviour match healthy observables: .+\nIf none: current evidence isolates the protected effect\.\nIf exists: observables insufficient\.$",
-    r"^Protected behaviour: .+\nDegrading intervention: do\(.+\)\nDistinguishing observable: .+\nTest: .+ → expect .+$",
+    r"^Target skill: .+\nProtected behaviour: .+\nAnalysis: .+\nDegrading intervention: do\(.+\)\nDistinguishing observable: .+\nEval: .+ → expect .+\nEpistemic status: If this eval must be executed to confirm reliability, the analysis is incomplete\.$",
 ]
 
 def main():
