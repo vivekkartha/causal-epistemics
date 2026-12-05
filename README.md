@@ -10,15 +10,11 @@ Drop the folder into your skills directory. It triggers on questions about princ
 
 ### How to generate reliable evals for another skill
 
-In a conversation where this skill is loaded, use a prompt like:
+In a conversation where this skill is loaded and the target skill's files are in context (or attached), use:
 
-> Write behaviour-driven evals for the [skill-name] skill that isolate its protected behaviour by construction. The eval must make execution unnecessary for confidence.
+> Analyse the SKILL.md in this repo and write behaviour-driven evals that isolate its protected behaviour. The distinguishing observable must be entailed by the causal structure so that running the eval is unnecessary.
 
-Or more specifically:
-
-> Generate an eval for the skill-creator skill. Protected behaviour is producing a valid SKILL.md with correct frontmatter. Smallest degrading intervention should break the output format. Distinguish by the presence of the required YAML fields.
-
-The skill will output only the rigid Eval Generation Form. If the form says the analysis is incomplete, refine the protected behaviour until the distinguishing observable is entailed without needing to run the eval.
+The skill will read the target, extract the protected causal effect, and emit only the Eval Generation Form. If it cannot entail the observable without execution, it will return the terminal “no path” form instead.
 
 ### Typical prompts
 

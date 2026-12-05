@@ -4,4 +4,4 @@
 - Initial creation.
 - Rigid output forms only.
 - Extracted forms to references/forms.md.
-- Expanded Eval Generation Form. Running the eval is explicitly a red flag that causal analysis was incomplete.
+- Instructed the skill to analyse a target SKILL.md when present and emit only the Eval Generation Form. Execution remains a red flag.
