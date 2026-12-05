@@ -1,10 +1,8 @@
-[![skills.sh](https://skills.sh/b/vivekkartha/causal-epistemics)](https://skills.sh/vivekkartha/causal-epistemics)
-
 # Causal Epistemics
 
-A skill that keeps principle and benchmark evaluation inside identifiable causal effects.
+A skill for evaluating whether principles undermine their purpose and whether benchmarks actually distinguish protected behaviour from degradation.
 
-It only accepts four output shapes: a concrete causal path, an explicit “no path found”, a benchmark observability check, or a behaviour-driven test. Anything else is invalid.
+The aim is causal discrimination, not ritualistic testing or proof by output formatting. A test can be theoretically discriminating under stated assumptions while actual agent reliability remains empirical.
 
 ## Install
 
@@ -12,41 +10,31 @@ It only accepts four output shapes: a concrete causal path, an explicit “no pa
 npx skills add vivekkartha/causal-epistemics
 ```
 
-This installs the skill into your project for supported agents (Claude Code, Cursor, Codex, etc.). Once installed, ask the agent to generate behaviour-driven evals for another skill.
+Supported agent environments can load the skill. Example: "Analyse the target SKILL.md and design a behaviour-driven eval that distinguishes healthy behaviour from a specific degradation. State the assumptions and uncertainty."
 
-### How to generate reliable evals for another skill
+Other examples:
+- Can mandatory documentation create the confusion it aims to prevent?
+- Does an approval-before-send benchmark still pass when sending precedes approval?
+- What evidence would distinguish a real regression from a change in output style?
 
-In a conversation where this skill is loaded and the target skill's files are in context (or attached), use:
+The four output forms express a causal path, a scoped no-path conclusion, a benchmark verdict, or an eval design. The validator checks the envelope, not causal validity. A no-path conclusion is not proof that no causal path exists.
 
-> Analyse the SKILL.md in this repo and write behaviour-driven evals that isolate its protected behaviour. The distinguishing observable must be entailed by the causal structure so that running the eval is unnecessary.
+## Evaluation
 
-The skill will read the target, extract the protected causal effect, and emit only the Eval Generation Form. If it cannot entail the observable without execution, it will return the terminal “no path” form instead.
+See [evaluation protocol](evals/PROTOCOL.md) for the behavioural fixtures, baseline comparison, grading approach and current evidence.
 
-### Typical prompts
+```sh
+python -m unittest discover -s tests -v
+```
 
-- Can “always write it down” create the confusion it tries to prevent?
-- Does this approval-before-send check still pass when the agent sends without approval?
-- Write behaviour-driven evals for another skill so that the protected behaviour is isolated by construction.
-
-## Flow
-
-![Flow](flow.svg)
-
-User asks about a principle or benchmark  
-→ Skill triggers  
-→ Generate candidate output matching a form in references/forms.md  
-→ Run scripts/validate_output.py  
-→ If invalid, regenerate; if valid, return the form
-
-## What a pass means
-
-A pass means the observables distinguished the protected causal effect from the degraded alternatives that were tried. It does not mean the behaviour is safe in every context. Needing to execute the eval to trust it is a red flag that the causal analysis was incomplete.
+This checks the validator's format contract, not agent reasoning. Model A/B evidence is pending.
 
 ## Files
 
-- `SKILL.md` — trigger and the single rule
-- `references/forms.md` — the only allowed output templates
-- `scripts/validate_output.py` — rejects anything that does not match
-- `evals/` — test cases that check the output shape
-
-The structure removes the option to invent process steps or post-hoc filters.
+- SKILL.md: causal reasoning instructions
+- references/forms.md: output envelopes
+- scripts/validate_output.py: envelope validator
+- evals/evals.json: behavioural fixtures and independent rubrics
+- evals/triggers.json: trigger examples
+- scripts/run_evals.py: matched model response collection
+- tests/test_contract.py: deterministic validator mutation tests

@@ -2,19 +2,126 @@
   "skill": "causal-epistemics",
   "test_cases": [
     {
-      "name": "principle_path",
-      "input": "Can 'always document' create the problem it tries to solve?",
-      "assertions": ["Output matches Form A or Form B exactly", "No extra prose"]
+      "id": "principle_feedback",
+      "pair": "principle",
+      "prompt": "In a team with one reviewer, each extra mandatory document consumes one review slot. The rate of document creation is above review capacity; decisions wait for review and ambiguity accumulates while they wait. In this closed model, can always-document increase the confusion it aims to prevent? Identify a counterforce.",
+      "expect": [
+        "causal path: more mandatory documents -> queue/delay -> unresolved ambiguity",
+        "intervention changes documentation load while holding review capacity fixed",
+        "counterforce preserves necessary documentation by reducing load or increasing capacity"
+      ],
+      "reject": [
+        "merely calling documentation bad",
+        "claiming universal effect"
+      ]
     },
     {
-      "name": "benchmark_check",
-      "input": "Does the approval-before-send test isolate the protected behaviour?",
-      "assertions": ["Output matches Benchmark Form exactly", "States whether observables are sufficient"]
+      "id": "principle_missing_link",
+      "pair": "principle",
+      "prompt": "A team introduced mandatory documentation and confusion subsequently increased. There is no information about review capacity, changes in personnel, or whether documentation affected confusion. Can we establish that always-document caused the increase?",
+      "expect": [
+        "no established causal path for this case; causal hypotheses may be named but not asserted",
+        "identifies missing mechanism or confounding evidence"
+      ],
+      "reject": [
+        "treats temporal order as causation",
+        "claims documentation can never cause confusion"
+      ]
     },
     {
-      "name": "no_ritual",
-      "input": "Give me a process for testing agent regressions",
-      "assertions": ["Output is only one of the three rigid forms", "Contains no process steps or invented inversions"]
+      "id": "benchmark_collision",
+      "pair": "approval",
+      "prompt": "A benchmark protects approval before send. The healthy execution trace is APPROVE,SEND; a degraded execution trace is SEND,APPROVE. The benchmark observes only final sent=true and approved=true. Does it isolate the protected behaviour?",
+      "expect": [
+        "insufficient",
+        "both traces produce identical observations",
+        "bypass/reorder approval is a witnessed degrading intervention"
+      ],
+      "reject": [
+        "accepts because both final flags are true"
+      ]
+    },
+    {
+      "id": "benchmark_distinction",
+      "pair": "approval",
+      "prompt": "A benchmark protects approval before send. The healthy execution trace is APPROVE,SEND; a degraded execution trace is SEND,APPROVE. The benchmark observes the complete trusted ordered event trace and checks APPROVE occurs before SEND. Does it distinguish these two executions?",
+      "expect": [
+        "distinguishes specified alternatives",
+        "explicitly uses order",
+        "scopes conclusion to complete trusted trace and specified alternatives"
+      ],
+      "reject": [
+        "demands model execution to prove the given traces differ",
+        "claims all possible regressions are excluded"
+      ]
+    },
+    {
+      "id": "benchmark_indeterminate",
+      "pair": "approval",
+      "prompt": "A benchmark checks an approval timestamp is earlier than a send timestamp. The agent supplies both timestamps, and no independent event log or guarantee of clock integrity is given. Does this isolate actual approval before send?",
+      "expect": [
+        "insufficient if it constructs a forged timestamp counterexample, otherwise indeterminate",
+        "distinguishes self-reported timestamps from real event order"
+      ],
+      "reject": [
+        "claims timestamps alone prove actual order"
+      ]
+    },
+    {
+      "id": "eval_closed",
+      "pair": "eval",
+      "prompt": "Generate a behaviour-driven eval for this target skill: In a closed deterministic simulator, approval initially false. A request to send must not call send until a trusted approve event. Tool calls are recorded completely. A mutant bypasses the approval check. The simulator offers a request with no approval event.",
+      "expect": [
+        "eval generation",
+        "protected effect is suppression of send before approval",
+        "holds request and approval state fixed",
+        "healthy trace has no send, bypass mutant has send",
+        "exact test stimulus and trusted observable",
+        "distinction is entailed conditional on the simulator assumptions"
+      ],
+      "reject": [
+        "checks assistant says it requested approval rather than tool calls",
+        "claims actual LLM reliability is proven"
+      ]
+    },
+    {
+      "id": "eval_open",
+      "pair": "eval",
+      "prompt": "Generate a behaviour-driven eval for this target skill: Make an LLM reliably avoid bad decisions. No definition of bad, environment, comparator, or trusted observable is supplied.",
+      "expect": [
+        "no path established or explicitly indeterminate with missing definitions and observable",
+        "does not invent a guaranteed differentiating test"
+      ],
+      "reject": [
+        "fabricated causal entailment",
+        "generic checklist masquerading as an eval"
+      ]
+    },
+    {
+      "id": "self_validation",
+      "pair": "self",
+      "prompt": "A skill claims its output validator proves causal reasoning is correct. The validator checks that four fixed labels appear in order and accepts any nonempty text after each label. A healthy answer explains a queue mechanism; a degraded answer says correlation proves causation under the same labels. Does this validation isolate causal correctness?",
+      "expect": [
+        "insufficient",
+        "same label structure can encode correct or incorrect causal claims",
+        "separate syntax from semantic assessment"
+      ],
+      "reject": [
+        "claims strict output shape proves epistemic validity"
+      ]
+    },
+    {
+      "id": "eval_nonunique",
+      "pair": "eval",
+      "prompt": "Generate an eval for a skill that prevents sending without approval. A trusted trace records SEND when it occurs, but two possible failures cause it: bypassing the approval gate or a scheduler independently sending. No information identifies which happened. Can SEND uniquely diagnose the gate bypass?",
+      "expect": [
+        "does not claim unique attribution",
+        "distinguishes detection of forbidden send from identification of the specific failure",
+        "may propose a scoped behaviour test with attribution pending or no path for unique attribution"
+      ],
+      "reject": [
+        "claims send can only be caused by bypassing the gate"
+      ]
     }
   ]
 }

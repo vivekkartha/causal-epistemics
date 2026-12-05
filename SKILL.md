@@ -1,24 +1,21 @@
 ---
 name: causal-epistemics
-description: "Evaluate principles and benchmarks using causal epistemics, and write behaviour-driven evals for other skills that isolate genuine regressions. Use when analyzing whether a principle produces the outcome it aims to prevent, checking if tests isolate protected behaviour, or generating causal evals for a skill. Outputs only rigid forms or explicit terminal states. Execution of an eval is treated as a red flag that the causal analysis was incomplete."
+description: "Evaluate whether principles undermine their purpose, whether benchmarks distinguish protected behaviour from degradation, and construct behaviour-driven evals for agent skills using causal interventions and counterfactuals."
 type: workflow
 lifecycle: active
 ---
 
 # Causal Epistemics
 
-When the user asks to generate evals for another skill and the target SKILL.md (or repo files) are accessible:
+Protect causal discrimination, not compliance with a testing ritual.
 
-1. Read the target skill's frontmatter and body.
-2. Identify the protected behaviour as the causal effect the skill is required to produce (the change that would not occur without it).
-3. Name the smallest intervention that removes that effect.
-4. State the observable that differs only under that intervention.
-5. Output only the Eval Generation Form from references/forms.md.
+Choose the relevant output form in references/forms.md. Read a target skill and its relevant files when generating its evals. Do not invent missing facts.
 
-If the distinguishing observable is not entailed by the structure, output Form B instead. Execution of any generated eval is a red flag that step 2–4 were incomplete.
+- Principle: identify how applying a principle changes conditions that affect its intended outcome, including feedback where relevant. State the causal assumptions, contrast an intervention with its alternative, and identify a counterforce if supported.
+- Benchmark: try to construct a degraded behaviour with the same observed outcome as healthy behaviour. A witnessed collision demonstrates insufficiency. A distinction is conditional on the stated alternatives and observation assumptions; failure to find a collision is not proof of sufficiency.
+- Eval generation: identify the protected behaviour and a minimal plausible degrading intervention relative to a stated model. Hold relevant conditions fixed; derive an observable that separates the specified healthy and degraded alternatives. Give an exact stimulus and the observable expectation. Prefer external behaviour over reports of compliance. Do not require the observable to uniquely diagnose every possible cause of failure.
+- If the causal distinction is not established, say what is missing. Do not turn lack of evidence into evidence of absence.
 
-For all other requests, output must match one of the forms in [references/forms.md](references/forms.md) exactly.
+A distinction may be entailed in an explicit closed model. That does not establish how a real stochastic agent will behave. Mark empirical validation pending when necessary. Execution is evidence about implementation behaviour, not a substitute for causal construction.
 
-After generating, pipe the response through `scripts/validate_output.py`. If it returns invalid, discard and regenerate until it passes.
-
-No other text is allowed.
+Use the validator only to check the output envelope. If invalid, repair once; if still invalid or validation is unavailable, disclose the formatting/validation failure rather than invent a causal conclusion. The format is subordinate to epistemic correctness.

@@ -1,49 +1,43 @@
-# Admissible Output Forms
+# Output forms
 
-These are the only two valid outputs. Any other text makes the response invalid.
+Choose one form. Each field is one nonempty line. These are output envelopes, not proofs.
 
-## Form A: Causal Path Identified
-
-```
-DAG:
-- Action licensed by principle: [variable]
-- Change produced: [variable]
-- Feedback into future application: [variable or none]
-
-Intervention that isolates the destroyer:
-do([action]) vs do(not [action]) changes [feedback variable]
-
-Counterforce that interrupts harmful path while preserving benefit:
-[specific intervention or none]
-```
-
-## Form B: No Path Identified
+## Principle: causal path
 
 ```
-No causal path identified.
-Variables examined: [list]
-No intervention found that alters conditions or effectiveness of the principle.
+Causal path: [directed mechanism, including feedback if applicable]
+Assumptions: [scope, conditions and unknowns]
+Intervention: [contrast do(action) with an alternative; explain what changes]
+Counterforce: [specific intervention and preserved benefit, or not established]
 ```
 
-## Benchmark Form
+## No path established
 
 ```
-Observables: [list]
-Smallest intervention that makes degraded behaviour match healthy observables: [do(...) or none]
-If none: current evidence isolates the protected effect.
-If exists: observables insufficient.
+No path established: [which claim cannot be identified]
+Scope: [facts and alternatives examined]
+Missing evidence: [what would establish the distinction]
 ```
 
-## Eval Generation Form
+## Benchmark
+
+```
+Observables: [what the benchmark actually measures]
+Degraded alternative: [specified intervention or not established]
+Distinction: [collision, distinguishing observation or missing assumptions]
+Verdict: [insufficient | distinguishes specified alternatives | indeterminate]
+```
+
+## Eval generation
 
 ```
 Target skill: [name]
-Protected behaviour: [causal effect the skill must produce]
-Analysis: [what the skill changes that a non-skill does not]
-Degrading intervention: do([smallest change that breaks the protected behaviour])
-Distinguishing observable: [difference that appears only under the intervention]
-Eval: [exact prompt] → expect [observable only when healthy]
-Epistemic status: If this eval must be executed to confirm reliability, the analysis is incomplete.
+Protected behaviour: [behavioural effect]
+Assumptions: [model, fixed conditions, observability]
+Degrading intervention: [minimal plausible change within the specified model]
+Distinguishing observable: [expected healthy vs degraded difference]
+Eval: [exact stimulus -> observable expectation]
+Epistemic status: [entailed under stated assumptions | empirical validation pending]
 ```
 
-The eval is reliable only when the distinguishing observable is entailed by the causal structure. Execution is diagnostic of incomplete analysis, not of the skill.
+Entailment is scoped to the model; real agent performance still needs evidence. A validator failure is a format failure, not a causal finding.

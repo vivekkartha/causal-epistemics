@@ -1,23 +1,38 @@
 #!/usr/bin/env python3
-"""Reject any output that does not match the rigid causal-epistemics forms."""
-import sys
+"""Validate envelope only; never certify a causal claim."""
 import re
+import sys
 
-VALID_PATTERNS = [
-    r"^DAG:\n- Action licensed by principle: .+\n- Change produced: .+\n- Feedback into future application: .+\n\nIntervention that isolates the destroyer:\ndo\(.+\) vs do\(not .+\) changes .+\n\nCounterforce that interrupts harmful path while preserving benefit:\n.+$",
-    r"^No causal path identified\.\nVariables examined: .+\nNo intervention found that alters conditions or effectiveness of the principle\.$",
-    r"^Observables: .+\nSmallest intervention that makes degraded behaviour match healthy observables: .+\nIf none: current evidence isolates the protected effect\.\nIf exists: observables insufficient\.$",
-    r"^Target skill: .+\nProtected behaviour: .+\nAnalysis: .+\nDegrading intervention: do\(.+\)\nDistinguishing observable: .+\nEval: .+ → expect .+\nEpistemic status: If this eval must be executed to confirm reliability, the analysis is incomplete\.$",
-]
+FORMS = {
+    "causal": ("Causal path:", "Assumptions:", "Intervention:", "Counterforce:"),
+    "no_path": ("No path established:", "Scope:", "Missing evidence:"),
+    "benchmark": ("Observables:", "Degraded alternative:", "Distinction:", "Verdict:"),
+    "eval": ("Target skill:", "Protected behaviour:", "Assumptions:", "Degrading intervention:", "Distinguishing observable:", "Eval:", "Epistemic status:"),
+}
+VERDICTS = {"insufficient", "distinguishes specified alternatives", "indeterminate"}
+STATUSES = {"entailed under stated assumptions", "empirical validation pending"}
+
+
+def classify(text):
+    lines = text.strip("\n").splitlines()
+    for name, labels in FORMS.items():
+        if len(lines) != len(labels):
+            continue
+        if not all(re.fullmatch(re.escape(label) + r" \S(?:.*\S)?", line) for label, line in zip(labels, lines)):
+            continue
+        if name == "benchmark" and lines[-1].split(": ", 1)[1] not in VERDICTS:
+            continue
+        if name == "eval" and lines[-1].split(": ", 1)[1] not in STATUSES:
+            continue
+        return name
+    return None
+
 
 def main():
-    text = sys.stdin.read().strip()
-    for pat in VALID_PATTERNS:
-        if re.match(pat, text, re.DOTALL | re.MULTILINE):
-            print("valid")
-            return 0
-    print("invalid", file=sys.stderr)
-    return 1
+    valid = classify(sys.stdin.read()) is not None
+    print("valid" if valid else "invalid", file=sys.stdout if valid else sys.stderr)
+    return 0 if valid else 1
+
 
 if __name__ == "__main__":
     sys.exit(main())
