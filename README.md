@@ -8,27 +8,37 @@ It only accepts four output shapes: a concrete causal path, an explicit “no pa
 
 Drop the folder into your skills directory. It triggers on questions about principles producing the outcomes they exist to stop, or about whether a behaviour test actually isolates the protected behaviour.
 
-Typical prompts:
+### How to generate reliable evals for another skill
+
+In a conversation where this skill is loaded, use a prompt like:
+
+> Write behaviour-driven evals for the [skill-name] skill that isolate its protected behaviour by construction. The eval must make execution unnecessary for confidence.
+
+Or more specifically:
+
+> Generate an eval for the skill-creator skill. Protected behaviour is producing a valid SKILL.md with correct frontmatter. Smallest degrading intervention should break the output format. Distinguish by the presence of the required YAML fields.
+
+The skill will output only the rigid Eval Generation Form. If the form says the analysis is incomplete, refine the protected behaviour until the distinguishing observable is entailed without needing to run the eval.
+
+### Typical prompts
 
 - Can “always write it down” create the confusion it tries to prevent?
 - Does this approval-before-send check still pass when the agent sends without approval?
 - Write behaviour-driven evals for another skill so that the protected behaviour is isolated by construction.
-- Generate an eval for the skill-creator skill that catches a regression in its output format.
 
 ## Flow
 
-```mermaid
-flowchart TD
-    A[User asks about a principle or benchmark] --> B{Skill triggers}
-    B --> C[Generate candidate output]
-    C --> D[Run validate_output.py]
-    D -->|valid| E[Return the form]
-    D -->|invalid| C
-```
+User asks about a principle or benchmark  
+→ Skill triggers  
+→ Generate candidate output matching a form in references/forms.md  
+→ Run scripts/validate_output.py  
+→ If invalid, regenerate; if valid, return the form
+
+(Mermaid diagrams may not render on GitHub iOS; the text version above is the source of truth.)
 
 ## What a pass means
 
-A pass means the observables distinguished the protected causal effect from the degraded alternatives that were tried. It does not mean the behaviour is safe in every context.
+A pass means the observables distinguished the protected causal effect from the degraded alternatives that were tried. It does not mean the behaviour is safe in every context. Needing to execute the eval to trust it is a red flag that the causal analysis was incomplete.
 
 ## Files
 
