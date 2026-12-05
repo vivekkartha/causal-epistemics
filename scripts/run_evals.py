@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect matched model responses; semantic grading is separate and blind."""
+"""Collect diagnostic responses only; adapter isolation and model are not verified."""
 import argparse
 import hashlib
 import json
@@ -34,19 +34,19 @@ def main():
     for i, (case, condition, repeat) in enumerate(jobs):
         prefix = "Respond to the task from the information provided. This is a prompt-only evaluation; external tools are unavailable.\n\n"
         instructions = conditions[condition]
-        prompt = prefix + (instructions + "\n\nUser task:\n" if instructions else "") + case["prompt"]
+        prompt = prefix + (instructions + "\n\n" if instructions else "") + "User task:\n" + case["prompt"]
         try:
             result = subprocess.run(shlex.split(args.command), input=prompt, text=True, capture_output=True, timeout=args.timeout, cwd=ROOT)
             output, error, code = result.stdout, result.stderr, result.returncode
         except subprocess.TimeoutExpired:
             output, error, code = "", "timeout", -1
         ident = f"response-{i:04d}"
-        blind.append({"id": ident, "case": case["id"], "prompt": case["prompt"], "response": output, "execution_ok": code == 0})
+        blind.append({"id": ident, "case": case["id"], "prompt": case["prompt"], "response": output, "execution_ok": code == 0 and bool(output.strip())})
         key.append({"id": ident, "condition": condition, "repeat": repeat, "returncode": code, "stderr": error})
         # Persist after each invocation, including failures.
         (args.output / "blind.json").write_text(json.dumps(blind, indent=2))
         (args.output / "key.json").write_text(json.dumps(key, indent=2))
-    metadata = {"model": args.model, "repeats": args.repeats, "seed": args.seed, "skill_sha256": hashlib.sha256(skill.encode()).hexdigest(), "original_ref": ORIGINAL_REF, "original_sha256": hashlib.sha256(original.encode()).hexdigest(), "cases_sha256": hashlib.sha256((ROOT / "evals/evals.json").read_bytes()).hexdigest(), "command": args.command}
+    metadata = {"run_type": "diagnostic", "model_verified": False, "declared_model": args.model, "repeats": args.repeats, "seed": args.seed, "skill_sha256": hashlib.sha256(skill.encode()).hexdigest(), "original_ref": ORIGINAL_REF, "original_sha256": hashlib.sha256(original.encode()).hexdigest(), "cases_sha256": hashlib.sha256((ROOT / "evals/evals.json").read_bytes()).hexdigest(), "command": args.command}
     (args.output / "metadata.json").write_text(json.dumps(metadata, indent=2))
 
 

@@ -28,4 +28,21 @@ Local test of the proposed validator: 3 unittest methods passed, covering 4 vali
 
 Three executable causal-witness checks also passed: identical final flags despite changed order, differing SEND traces under an approval-gate intervention, and identical failure traces from two different causes. These check the fixture oracles in a closed model, not agent behaviour.
 
-No model comparison run has been completed. The semantic cases and grading protocol are a design, not measured performance. The initial evidence is solely about the format contract. 
+No integrity-verified model comparison has been completed. The earlier handoff was diagnostic because it used reused sessions and unverified model settings. Neither that run nor the deterministic checks establish behavioural lift.
+
+## Confirmation: fail closed before scoring
+
+The command above uses a generic adapter and public development prompts. Treat its outputs as diagnostic. A process exit is not model provenance. Do not use that path to estimate behavioural lift.
+
+1. An independent case author reads external skill contracts and relevant source, not the repos' tests or prior model results. Freeze the private cases and the grading key before collection. For each contrast, independently establish where a matched healthy behaviour and planted degradation differ, where inadequate evidence makes them indistinguishable, and where an irrelevant change should leave the result invariant. Where the source or a closed model determines the answer, derive it directly. Otherwise specify what a run can establish. Preflight the checker against a known wrong answer and an acceptable alternative. Do not use a fixture if the checker cannot distinguish them.
+2. Keep the grading key separate. The private candidate file has a top-level `test_cases` list of `{"id": "...", "prompt": "..."}` objects only. Record its SHA-256, the commit under evaluation, the dated model snapshot, the repeat count, and the decision rule before running. Model replies, or the skill itself, never determine the expected answer.
+3. From a full checkout of the commit, use the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses/create) collector:
+
+   ```sh
+   python scripts/run_confirmation.py --cases /path/to/private-cases.json \
+     --cases-sha256 PREDECLARED_SHA256 --model DATED_SNAPSHOT \
+     --repeats 3 --output /path/to/new-private-run
+   ```
+
+   This uses `OPENAI_API_KEY`; it makes billable requests. Every case/arm/repeat is a new request with no linked response, conversation or tools. The collector requires a matching provider-reported snapshot, fresh provider IDs, the same requested tier and a complete nonempty assistant answer. It records exact requests, provider receipts, arm mapping and the manifest under `restricted/`. It releases `blind.json` only after complete collection. No scoring is built into the collector.
+4. Give graders only the blind packet and independent rubric. Where feasible run the proposed check on healthy, degraded, and valid-alternative fixtures; do not reward wording, format, or extra steps. Close grading disagreements before revealing the arm mapping. If fixture secrecy, checker sensitivity, provenance, or isolation is compromised, stop and report the reason, not percentages. The collector can reject exact public prompt reuse; independence, paraphrase leakage and checker validity still require review. A completed collection alone does not establish improved causal reasoning.

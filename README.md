@@ -50,6 +50,7 @@ Compare the frozen revision with the original and no skill on the same verified 
 - scripts/validate_output.py: envelope validator
 - evals/evals.json: development prompts and grading rubrics
 - evals/triggers.json: trigger examples
-- scripts/run_evals.py: matched model response collection
+- scripts/run_evals.py: diagnostic model response collection
+- scripts/run_confirmation.py: fail-closed collection for independently prepared holdouts
 - tests/test_contract.py: deterministic validator mutation tests
 - tests/test_causal_witnesses.py: causal witnesses in small, closed models
