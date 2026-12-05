@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+  <style>
+    text { font-family: sans-serif; font-size: 14px; fill: #111; }
+    .box { fill: #f5f5f5; stroke: #333; stroke-width: 1; }
+    .arrow { stroke: #1a73e8; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a73e8"/>
+    </marker>
+  </defs>
+  <rect class="box" x="10" y="70" width="140" height="50" rx="4"/>
+  <text x="80" y="100" text-anchor="middle">User asks</text>
+  <path class="arrow" d="M150 95 H180"/>
+  <rect class="box" x="180" y="70" width="120" height="50" rx="4"/>
+  <text x="240" y="100" text-anchor="middle">Skill triggers</text>
+  <path class="arrow" d="M300 95 H330"/>
+  <rect class="box" x="330" y="70" width="160" height="50" rx="4"/>
+  <text x="410" y="100" text-anchor="middle">Generate form output</text>
+  <path class="arrow" d="M490 95 H520"/>
+  <rect class="box" x="520" y="70" width="140" height="50" rx="4"/>
+  <text x="590" y="100" text-anchor="middle">Validate script</text>
+  <path class="arrow" d="M660 95 H690"/>
+  <rect class="box" x="690" y="70" width="100" height="50" rx="4"/>
+  <text x="740" y="100" text-anchor="middle">Return</text>
+</svg>

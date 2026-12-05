@@ -28,13 +28,13 @@ The skill will output only the rigid Eval Generation Form. If the form says the 
 
 ## Flow
 
+![Flow](flow.svg)
+
 User asks about a principle or benchmark  
 → Skill triggers  
 → Generate candidate output matching a form in references/forms.md  
 → Run scripts/validate_output.py  
 → If invalid, regenerate; if valid, return the form
-
-(Mermaid diagrams may not render on GitHub iOS; the text version above is the source of truth.)
 
 ## What a pass means
 
