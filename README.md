@@ -1,9 +1,39 @@
-Causal epistemics skill
+# Causal Epistemics
 
-This skill forces evaluation of principles and benchmarks to stay inside identifiable causal effects. It only allows two kinds of output: a concrete causal path with the intervention that isolates it, or an explicit statement that no such path was found.
+A skill that keeps principle and benchmark evaluation inside identifiable causal effects.
 
-Use it when you want to check whether following a principle can produce the outcome it is meant to stop, or when you need to see if a behaviour test actually distinguishes the protected behaviour from a degraded one.
+It only accepts three output shapes: a concrete causal path, an explicit “no path found”, or a benchmark observability check. Anything else is invalid.
 
-The structure itself blocks the usual workarounds. You cannot add extra process steps, invent an opposite, or fall back to score filters. If those things appear, the output is invalid by the skill's own rules.
+## Usage
 
-Files are in the standard skill layout. Drop the folder into your skills directory and it will trigger on phrases about principles undermining themselves or behaviour-driven checks.
+Drop the folder into your skills directory. It triggers on questions about principles producing the outcomes they exist to stop, or about whether a behaviour test actually isolates the protected behaviour.
+
+Typical prompts:
+
+- Can “always write it down” create the confusion it tries to prevent?
+- Does this approval-before-send check still pass when the agent sends without approval?
+- Show me if the current observables can tell a healthy behaviour from a degraded one.
+
+## Flow
+
+```mermaid
+flowchart TD
+    A[User asks about a principle or benchmark] --> B{Skill triggers}
+    B --> C[Generate candidate output]
+    C --> D[Run validate_output.py]
+    D -->|valid| E[Return the form]
+    D -->|invalid| C
+```
+
+## What a pass means
+
+A pass means the observables distinguished the protected causal effect from the degraded alternatives that were tried. It does not mean the behaviour is safe in every context.
+
+## Files
+
+- `SKILL.md` — trigger and the single rule
+- `references/forms.md` — the only allowed output templates
+- `scripts/validate_output.py` — rejects anything that does not match
+- `evals/` — test cases that check the output shape
+
+The structure removes the option to invent process steps or post-hoc filters.

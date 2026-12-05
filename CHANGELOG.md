@@ -2,4 +2,6 @@
 
 ## 2026-12-05
 - Initial creation.
-- Rewrote to rigid output forms only (causal path or explicit terminal). Non-causal options excluded by structure.
+- Rigid output forms only.
+- Extracted forms to references/forms.md.
+- Added scripts/validate_output.py so the constraint is enforced, not advisory.
