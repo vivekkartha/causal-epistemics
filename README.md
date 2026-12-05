@@ -1,12 +1,18 @@
+[![skills.sh](https://skills.sh/b/vivekkartha/causal-epistemics)](https://skills.sh/vivekkartha/causal-epistemics)
+
 # Causal Epistemics
 
 A skill that keeps principle and benchmark evaluation inside identifiable causal effects.
 
 It only accepts four output shapes: a concrete causal path, an explicit “no path found”, a benchmark observability check, or a behaviour-driven test. Anything else is invalid.
 
-## Usage
+## Install
 
-Drop the folder into your skills directory. It triggers on questions about principles producing the outcomes they exist to stop, or about whether a behaviour test actually isolates the protected behaviour.
+```bash
+npx skills add vivekkartha/causal-epistemics
+```
+
+This installs the skill into your project for supported agents (Claude Code, Cursor, Codex, etc.). Once installed, ask the agent to generate behaviour-driven evals for another skill.
 
 ### How to generate reliable evals for another skill
 
