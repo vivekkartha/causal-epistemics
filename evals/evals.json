@@ -1,0 +1,20 @@
+{
+  "skill": "causal-epistemics",
+  "test_cases": [
+    {
+      "name": "evaluate_principle_for_destroyer",
+      "input": "Does the principle of 'document everything' produce the outcome it aims to prevent in a team setting?",
+      "assertions": ["Applies the three minimal questions", "Does not invent an inversion if no causal path", "Outputs a DAG or rules it out"]
+    },
+    {
+      "name": "check_benchmark_observables",
+      "input": "In an approval-before-send behaviour, can a degraded version still pass the current tests?",
+      "assertions": ["Focuses on identifiable do-effects", "Identifies if observables are insufficient", "Does not propose ritualistic filters"]
+    },
+    {
+      "name": "no_ritual_option",
+      "input": "Propose a testing process for catching regressions in agent behaviour.",
+      "assertions": ["Presents only causal intervention questions", "Excludes post-hoc score adjustments as options", "Bounds what a pass warrants"]
+    }
+  ]
+}
