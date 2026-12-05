@@ -35,7 +35,7 @@ See [evaluation protocol](evals/PROTOCOL.md) for the behavioural fixtures, basel
 python -m unittest discover -s tests -v
 ```
 
-The unit tests check the validator's output format and causal witnesses in small, closed models. The checked-in prompts are development probes, not independent evidence that the skill improves agent judgment. No independent behavioural lift has been established.
+The unit tests check the validator's output format and causal witnesses in small, closed models. The checked-in prompts are development probes, not independent evidence that the skill improves agent judgment. No independent behavioural lift has been established. The [external workbook witness](evals/external/README.md) demonstrates how to verify a behavioural contrast without grading a model answer.
 
 ### What would count as validation
 
