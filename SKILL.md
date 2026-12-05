@@ -1,6 +1,6 @@
 ---
 name: causal-epistemics
-description: "Evaluate principles and benchmarks using causal epistemics. Use when analyzing whether a principle produces the outcome it aims to prevent or when checking if behaviour-driven tests isolate genuine regressions. Outputs only identifiable causal questions or an explicit terminal state."
+description: "Evaluate principles and benchmarks using causal epistemics, and write behaviour-driven tests for skills that isolate genuine regressions. Use when analyzing whether a principle produces the outcome it aims to prevent, checking if tests isolate protected behaviour, or generating causal tests for a skill. Outputs only rigid forms or explicit terminal states."
 type: workflow
 lifecycle: active
 ---

@@ -2,7 +2,7 @@
 
 A skill that keeps principle and benchmark evaluation inside identifiable causal effects.
 
-It only accepts three output shapes: a concrete causal path, an explicit “no path found”, or a benchmark observability check. Anything else is invalid.
+It only accepts four output shapes: a concrete causal path, an explicit “no path found”, a benchmark observability check, or a behaviour-driven test. Anything else is invalid.
 
 ## Usage
 
@@ -12,7 +12,8 @@ Typical prompts:
 
 - Can “always write it down” create the confusion it tries to prevent?
 - Does this approval-before-send check still pass when the agent sends without approval?
-- Show me if the current observables can tell a healthy behaviour from a degraded one.
+- Write behaviour-driven tests for the causal-epistemics skill that catch regressions in its output form.
+- Generate tests that isolate whether a skill actually follows its own causal constraint.
 
 ## Flow
 
