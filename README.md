@@ -1,12 +1,23 @@
 # Causal epistemics
 
-This checks whether a skill is still right when the problem changes.
+Replace `decide` in [src/lib/failtrue/engine.ts](src/lib/failtrue/engine.ts) with your real rule. Don't add a list of expected answers.
 
-A saved answer from one ticket cannot do that. If the test only accepts `duplicate-fee`, then a correct answer to a login problem looks like a failure. The skill did not get worse. The test never knew about any other problem.
+A saved answer can't tell you if a skill is still right when the problem changes. You need a rule you can run on the records. The skill dropped in accuracy when its category and that rule disagree. A problem you never wrote down is still decided, as long as a rule fires. If no rule fires, there's no verdict — that's not a pass, and it's not a drop.
 
-A check that covers every input is a rule you can run on the records. The skill dropped in accuracy when its category and that rule disagree. A problem you never wrote down is still decided, as long as the records make a rule fire. If no rule fires, there is no verdict. That is not a pass, and it is not a drop.
+Here's what a saved answer gets wrong. The test only accepts `duplicate-fee`. The skill correctly says `login-lock`. The test calls that a failure. The skill didn't get worse. The test never knew about any other problem.
 
-The rule below is a stand-in for a skill called `triage-member-issue`. It is not your work skill. Replace `decide` in [src/lib/failtrue/engine.ts](src/lib/failtrue/engine.ts) with the real decision function. Do not add a list of expected answers.
+The rule below is a stand-in for a skill called `triage-member-issue`. It isn't your work skill.
+
+This page covers six things:
+
+- the rule
+- how a ticket is scored
+- five tickets
+- what a pile of old tickets can tell you
+- how to run it
+- what it doesn't show
+
+Let's take each in turn.
 
 ## The rule
 
@@ -14,15 +25,17 @@ Look at the records in this order. First match wins.
 
 ![The rule. First match wins. Closed, then a double charge, then five or more login failures. Otherwise there is no verdict.](docs/rule.png)
 
-Closed wins even when the same records also show a double charge and a login lock. That order is part of the rule. Change the order and you have changed what "accurate" means.
+Closed wins even when the same records also show a double charge and a login lock. That order is part of the rule. Change the order and you've changed what "accurate" means.
 
 ## How a ticket is scored
+
+Same category as the rule means accuracy held. A different category means it dropped. If the rule returns nothing, don't score the ticket.
 
 ![Score the skill against the rule. Same category means accuracy held. A different category means accuracy dropped. If the rule returns nothing, do not score the ticket.](docs/score.png)
 
 ## Five tickets
 
-The saved test on the right was written from one duplicate-fee ticket. It passes only when the skill says `duplicate-fee`.
+We wrote the saved test on the right from one duplicate-fee ticket. It passes only when the skill says `duplicate-fee`.
 
 | What happened | Records | Skill says | Rule | Saved test |
 | --- | --- | --- | --- | --- |
@@ -32,7 +45,7 @@ The saved test on the right was written from one duplicate-fee ticket. It passes
 | Account is closed, and the other two also look true | closed, two charges, 8 failures | closed-account | Accuracy held | False drop |
 | Nothing in the records decides | open, one charge, 1 failure | fraud | No claim | Does not count |
 
-### A correct login lock is not a drop
+### A correct login lock isn't a drop
 
 Records:
 
@@ -42,7 +55,7 @@ Records:
 
 The rule skips "closed", skips "charged twice", and stops on 8 failures. It returns `login-lock`. The skill said `login-lock`. Accuracy held.
 
-The saved test fails, because the answer is not `duplicate-fee`. That failure is the test being wrong.
+The saved test fails, because the answer isn't `duplicate-fee`. That failure is the test being wrong.
 
 ### The same login, with the old answer pasted on
 
@@ -50,31 +63,31 @@ Same records. The skill says `duplicate-fee`.
 
 The rule still returns `login-lock`. Accuracy dropped.
 
-The saved test passes, because it was only looking for `duplicate-fee`. It missed the error. It would also have failed the correct answer above, so when it fails you still do not know whether the skill is wrong.
+The saved test passes, because it was only looking for `duplicate-fee`. It missed the error. It would also have failed the correct answer above, so when it fails you still don't know whether the skill is wrong.
 
 ### Closed comes first
 
-Records say the account is closed, the same auth was charged twice, and there were 8 login failures. All three lines of the rule could fire. The first one wins, so the category is `closed-account`. A skill that says `duplicate-fee` here has dropped, even though a double charge is sitting in the records.
+The records say the account is closed, the same auth was charged twice, and there were 8 login failures. All three lines of the rule could fire. The first one wins, so the category is `closed-account`. A skill that says `duplicate-fee` here has dropped, even though a double charge is sitting in the records.
 
 ### Nothing to score
 
-Records say the account is open, one charge, one failed login. None of the three lines fire. The skill guesses `fraud`. There is no accuracy verdict. Guessing is not a pass. Calling the guess a drop would be inventing a rule you do not have.
+The records say the account is open, one charge, one failed login. None of the three lines fire. The skill guesses `fraud`. There's no accuracy verdict. Guessing isn't a pass. Calling the guess a drop would be inventing a rule you don't have.
 
 ### A ticket that was never written down
 
-Records: open account, one charge, 5 failures. That exact ticket is not in the table above. The rule still returns `login-lock`, because 5 is enough. A skill that says `login-lock` held. A skill that says anything else dropped. No new expected answer was added.
+Records: open account, one charge, 5 failures. That exact ticket isn't in the table above. The rule still returns `login-lock`, because 5 is enough. A skill that says `login-lock` held. A skill that says anything else dropped. No new expected answer was added.
 
 ## A pile of old tickets is a weaker check
 
-Suppose the rule agreed with the skill on 20 tickets, and all 20 were the same kind of problem. That does not mean the skill is fine.
+Say the rule agreed with the skill on 20 tickets, and all 20 were the same kind of problem. That doesn't mean the skill is fine.
 
-If the next ticket is the same kind, drawn the same way, the miss rate can still be as high as about 13.9%. That is the 95% ceiling when you have seen zero misses in 20 tickets. To get that ceiling under 5% you need 59 tickets with zero misses.
+If the next ticket is the same kind, drawn the same way, the miss rate can still be as high as about 13.9%. That's the 95% ceiling when you've seen zero misses in 20 tickets. To get that ceiling under 5% you need 59 tickets with zero misses.
 
-Those 20 tickets say nothing about a different kind of problem. A login lock does not grade a fee rule, and a fee sample does not grade a login lock. The rule still applies to both, because it reads the records in front of it. The sample does not.
+Those 20 tickets say nothing about a different kind of problem. A login lock doesn't grade a fee rule, and a fee sample doesn't grade a login lock. The rule still applies to both, because it reads the records in front of it. The sample doesn't.
 
 ## Run
 
-Node 22 or newer, from this directory:
+You need Node 22 or newer. From this directory:
 
 ```
 npm test
@@ -100,8 +113,8 @@ result.verdict
 
 `result.verdict` is `"held"`, `"dropped"`, or `"no-claim"`. `result.detail` says which line of the rule fired.
 
-## What this does not show
+## What this doesn't show
 
-If `decide` is the wrong definition of a good triage, every future version is graded against the wrong thing. More tickets will not fix a wrong rule. They only show whether the skill matches the rule you wrote.
+If `decide` is the wrong definition of a good triage, every future version is graded against the wrong thing. More tickets won't fix a wrong rule. They only show whether the skill matches the rule you wrote.
 
-Where the rule does not fire, the honest result is no claim.
+Where the rule doesn't fire, the honest result is no claim.
