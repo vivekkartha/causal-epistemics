@@ -1,0 +1,11 @@
+{
+  "name": "causal-epistemics",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/lib/failtrue/engine.test.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

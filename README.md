@@ -1,52 +1,38 @@
-[![skills.sh](https://skills.sh/b/vivekkartha/causal-epistemics)](https://skills.sh/vivekkartha/causal-epistemics)
+# Failtrue
 
-# Causal Epistemics
+A test of `triage-member-issue` covers every input only when correctness is a rule you can run on the records. A saved answer from one ticket does not.
 
-A skill that keeps principle and benchmark evaluation inside identifiable causal effects.
+## The rule
 
-It only accepts four output shapes: a concrete causal path, an explicit “no path found”, a benchmark observability check, or a behaviour-driven test. Anything else is invalid.
+1. If account status is closed, the category is `closed-account`.
+2. Otherwise, if the same auth was charged twice, the category is `duplicate-fee`.
+3. Otherwise, if login failures are 5 or more, the category is `login-lock`.
+4. If none of those fire, there is no accuracy verdict.
 
-## Install
+Accuracy dropped when the skill's category disagrees with that function. A different problem is handled by the same function. It is not a miss.
 
-```bash
-npx skills add vivekkartha/causal-epistemics
+## What a saved test does instead
+
+A test written on one duplicate-fee ticket says "pass" only when the answer is `duplicate-fee`.
+
+- A correct login lock fails that test. That is a false drop.
+- A login lock labeled `duplicate-fee` passes that test. That is a false pass.
+- Agreeing on the original ticket does not make the saved answer a test of the skill.
+
+## A labeled sample is weaker than the rule
+
+Zero misses on 20 tickets from one stream means the miss rate on a new ticket from that same stream is under about 13.9%, at 95% confidence. A ceiling under 5% needs 59 clean tickets. The bound does not apply to a different kind of problem. The rule does.
+
+## Run
+
+Node 22 or newer:
+
+```
+npm test
 ```
 
-This installs the skill into your project for supported agents (Claude Code, Cursor, Codex, etc.). Once installed, ask the agent to generate behaviour-driven evals for another skill.
+`decide` in `src/lib/failtrue/engine.ts` is the stand-in rule. Replace that function with the real decision function for a skill. Do not add expected answers.
 
-### How to generate reliable evals for another skill
+## What this does not show
 
-In a conversation where this skill is loaded and the target skill's files are in context (or attached), use:
-
-> Analyse the SKILL.md in this repo and write behaviour-driven evals that isolate its protected behaviour. The distinguishing observable must be entailed by the causal structure so that running the eval is unnecessary.
-
-The skill will read the target, extract the protected causal effect, and emit only the Eval Generation Form. If it cannot entail the observable without execution, it will return the terminal “no path” form instead.
-
-### Typical prompts
-
-- Can “always write it down” create the confusion it tries to prevent?
-- Does this approval-before-send check still pass when the agent sends without approval?
-- Write behaviour-driven evals for another skill so that the protected behaviour is isolated by construction.
-
-## Flow
-
-![Flow](flow.svg)
-
-User asks about a principle or benchmark  
-→ Skill triggers  
-→ Generate candidate output matching a form in references/forms.md  
-→ Run scripts/validate_output.py  
-→ If invalid, regenerate; if valid, return the form
-
-## What a pass means
-
-A pass means the observables distinguished the protected causal effect from the degraded alternatives that were tried. It does not mean the behaviour is safe in every context. Needing to execute the eval to trust it is a red flag that the causal analysis was incomplete.
-
-## Files
-
-- `SKILL.md` — trigger and the single rule
-- `references/forms.md` — the only allowed output templates
-- `scripts/validate_output.py` — rejects anything that does not match
-- `evals/` — test cases that check the output shape
-
-The structure removes the option to invent process steps or post-hoc filters.
+If the rule is the wrong definition of a good triage, the test enforces the wrong definition on every input. Cases cannot repair a wrong rule. Where the rule does not fire, there is no verdict.
