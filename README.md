@@ -3,7 +3,7 @@
 Point it at a skill. It reads that skill and tells you whether a saved answer would mis-grade it.
 
 ```
-@causal-epistemics skills/triage-member-issue/SKILL.md
+@causal-epistemics path/to/SKILL.md
 ```
 
 You get back three things:

@@ -1,7 +1,5 @@
 import { scoreMemorized, scoreRule, type Records } from "./engine.ts"
 
-export const skillName = "triage-member-issue"
-
 export const rules = [
   "If account status is closed, the category is closed-account.",
   "Otherwise, if the same auth was charged twice, the category is duplicate-fee.",

@@ -5,7 +5,7 @@ export type Decision =
   | { status: "undetermined"; because: string }
 
 /**
- * Accuracy for triage-member-issue is this function, not a saved ticket.
+ * Accuracy is this function, not a saved ticket.
  * First match wins. If none match, the skill's category is not evidence either way.
  */
 export function decide(records: Records): Decision {
