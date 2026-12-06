@@ -12,29 +12,13 @@ The rule below is a stand-in for a skill called `triage-member-issue`. It is not
 
 Look at the records in this order. First match wins.
 
-```mermaid
-flowchart TD
-  start[Records the skill retrieved] --> closed{Account closed?}
-  closed -->|yes| ca[closed-account]
-  closed -->|no| fee{Same auth charged twice?}
-  fee -->|yes| df[duplicate-fee]
-  fee -->|no| login{Login failures 5 or more?}
-  login -->|yes| ll[login-lock]
-  login -->|no| none[No rule fires. No verdict.]
-```
+![The rule. First match wins. Closed, then a double charge, then five or more login failures. Otherwise there is no verdict.](docs/rule.png)
 
 Closed wins even when the same records also show a double charge and a login lock. That order is part of the rule. Change the order and you have changed what "accurate" means.
 
 ## How a ticket is scored
 
-```mermaid
-flowchart TD
-  said[Category the skill named] --> same{Same as the rule?}
-  rule[Category the rule returns] --> same
-  same -->|yes| held[Accuracy held]
-  same -->|no| dropped[Accuracy dropped]
-  rule -.->|nothing fires| claim[No claim. Do not score this ticket.]
-```
+![Score the skill against the rule. Same category means accuracy held. A different category means accuracy dropped. If the rule returns nothing, do not score the ticket.](docs/score.png)
 
 ## Five tickets
 
