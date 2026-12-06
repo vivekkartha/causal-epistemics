@@ -1,8 +1,8 @@
 # Causal epistemics
 
-This is a skill you install in Claude Code, Codex, or Cursor. It checks whether a skill is still right when the problem changes.
+This is a skill you install, then invoke. You give it a prompt, or a path to a skill. It reads that skill and says whether a saved answer can tell if it's still right when the problem changes.
 
-A saved answer can't do that. You need a rule you can run on the records. The skill dropped in accuracy when its category and that rule disagree. A problem you never wrote down is still decided, as long as a rule fires. If no rule fires, there's no verdict — that's not a pass, and it's not a drop.
+You don't edit a file in this repo. There is no decision function to fill in.
 
 ## Install
 
@@ -18,27 +18,33 @@ Claude Code, one project: put this repo at `.claude/skills/causal-epistemics`.
 
 Codex, Cursor, and Gemini CLI: clone it to `~/.agents/skills/causal-epistemics`. Cursor also reads `.claude/skills/` and `.cursor/skills/`.
 
-In the new session you can ask for it with `/causal-epistemics`, or just ask whether a skill dropped in accuracy. The agent reads the description and loads it when the question matches.
+## How you use it
 
-## What you change
+Point it at the skill you want checked.
 
-Replace `decide` in [src/lib/failtrue/engine.ts](src/lib/failtrue/engine.ts) with your real rule. Don't add a list of expected answers.
+`@causal-epistemics` and then the prompt.
 
-Here's what a saved answer gets wrong. The test only accepts `duplicate-fee`. The skill correctly says `login-lock`. The test calls that a failure. The skill didn't get worse. The test never knew about any other problem.
+`@causal-epistemics` and then the path to that skill, such as `skills/triage-member-issue/SKILL.md`.
 
-The rule below is a stand-in for a skill called `triage-member-issue`. It isn't your work skill.
+You can add one run: the records, and the category that skill gave. If you don't, it won't invent one. It will say what the check is, and where a saved answer would lie.
+
+A saved answer can't tell you the skill dropped just because the problem is different. The test only accepts `duplicate-fee`. The skill correctly says `login-lock`. The test calls that a failure. The skill didn't get worse. The test never knew about any other problem.
+
+The pages below are one example of that answer, for a stand-in skill called `triage-member-issue`. They aren't a rule you paste into this repo, and they aren't the check for a skill you didn't point at.
 
 This page covers five things:
 
-- the rule
-- how a ticket is scored
+- the check, on that one example
+- how one run is scored
 - five tickets
 - what a pile of old tickets can tell you
-- how to run it, and what it doesn't show
+- what the answer can't show
 
 Let's take each in turn.
 
-## The rule
+## The check, on one example
+
+This is the answer for a stand-in called `triage-member-issue`. It isn't the check for a skill you didn't name.
 
 Look at the records in this order. First match wins.
 
@@ -106,34 +112,16 @@ Those 20 tickets say nothing about a different kind of problem. A login lock doe
 
 ## Run
 
+The example above is locked in by tests, so the two lies don't drift. You don't call this to check your own skill. You invoke `@causal-epistemics` on that skill.
+
 You need Node 22 or newer. From this directory:
 
 ```
 npm test
 ```
 
-To score one answer:
+## What the answer can't show
 
-```ts
-import { scoreRule } from "./src/lib/failtrue/engine.ts"
+If the skill you pointed at never says what the right category is, there's nothing to grade against. More tickets won't fix that. They only show whether later runs match the check that was read out of the skill.
 
-const result = scoreRule(
-  {
-    "account.status": "open",
-    "fees.same_auth": "one",
-    "login.failures": "8",
-  },
-  "login-lock",
-)
-
-result.verdict
-// "held"
-```
-
-`result.verdict` is `"held"`, `"dropped"`, or `"no-claim"`. `result.detail` says which line of the rule fired.
-
-## What this doesn't show
-
-If `decide` is the wrong definition of a good triage, every future version is graded against the wrong thing. More tickets won't fix a wrong rule. They only show whether the skill matches the rule you wrote.
-
-Where the rule doesn't fire, the honest result is no claim.
+Where that check doesn't fire, the honest result is no claim.
