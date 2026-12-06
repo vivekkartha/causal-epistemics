@@ -1,63 +1,39 @@
 # Causal epistemics
 
-Point it at a skill. It reads that skill and tells you whether a saved answer would mis-grade it.
+Causal epistemics is a prompt you install as a skill in an AI assistant such as Claude Code or Codex. It helps you decide what answers to expect when you write regression tests for another skill.
 
-```
-@causal-epistemics path/to/SKILL.md
-```
+Use it when you're changing a skill and want to make sure it still handles the same cases correctly. Give it the instructions for the behavior you want to keep. It pulls out the rules you can use to set expected answers in your own eval suite. If you include a test input and the skill's actual answer, it can check whether the rules support that answer.
 
-You get back three things:
+## Example
 
-- the skill's job, in one line
-- the check, in the order that skill applies it
-- if you also pasted a run: held, dropped, or no claim
+Suppose your skill sorts support tickets. Closed accounts come first, then duplicate charges, then login problems with at least five failed attempts. The first matching rule wins.
 
-A run is the records, and the category that skill gave. If you don't paste one, it doesn't invent one.
+A check that always expects `duplicate-fee` would reject a correct `login-lock` answer and accept the wrong answer if the skill repeats `duplicate-fee`. Instead, give each test an expectation that follows from its input.
 
-## Install
+| Ticket | Expected answer |
+| --- | --- |
+| Open account, duplicate charge, no failed logins | `duplicate-fee` |
+| Open account, no duplicate charge, five failed logins | `login-lock` |
+| Closed account, duplicate charge, five failed logins | `closed-account` |
+| Open account, no duplicate charge, four failed logins | The rules don't say what to return |
 
-The folder has to be named `causal-epistemics`, and `SKILL.md` has to sit directly inside it. Start a new session after you install it.
+The last case exposes a gap in the instructions. Define the intended fallback before adding an assertion for it.
 
-Claude Code, every project:
+## Install and use
 
-```
-git clone https://github.com/vivekkartha/causal-epistemics.git ~/.claude/skills/causal-epistemics
-```
+Clone the repo into your assistant's skills directory. Keep the folder named `causal-epistemics` so it contains `causal-epistemics/SKILL.md`.
 
-Claude Code, one project: put this repo at `.claude/skills/causal-epistemics`.
+| Assistant | Where to clone |
+| --- | --- |
+| Claude Code | `~/.claude/skills/causal-epistemics` for all projects or `.claude/skills/causal-epistemics` for one project |
+| Codex, Cursor, Gemini CLI | `~/.agents/skills/causal-epistemics` |
 
-Codex, Cursor, and Gemini CLI: clone it to `~/.agents/skills/causal-epistemics`. Cursor also reads `.claude/skills/` and `.cursor/skills/`.
+Start a new session and ask your assistant to review a skill.
 
-## One example
+> Use causal-epistemics to review path/to/SKILL.md. What should my eval check?
 
-A test written from one duplicate-fee ticket passes only when the skill says `duplicate-fee`.
+You can also paste the skill's instructions directly. Review the checklist before using it to set expectations in your eval suite.
 
-A correct `login-lock` looks like a failure. The skill didn't get worse. The test never knew about any other problem.
+## Run the demo tests
 
-The same records, with `duplicate-fee` pasted on, look like a pass. The test missed the error. When that test fails, you still don't know whether the skill is wrong, because it also fails the correct answer.
-
-![First match wins. Closed, then a double charge, then five or more login failures. Otherwise there is no verdict.](docs/rule.png)
-
-First match wins. Closed wins even when the same records also show a double charge and a login lock. Change the order and you've changed what "accurate" means.
-
-| What happened | Records | Skill says | Check | Saved test |
-| --- | --- | --- | --- | --- |
-| Charged twice, skill is right | open, two charges, 0 failures | duplicate-fee | Accuracy held | Agrees, only because this is the ticket it was written from |
-| Cannot sign in, skill is right | open, one charge, 8 failures | login-lock | Accuracy held | False drop. The answer is not duplicate-fee |
-| Cannot sign in, skill repeats the old answer | open, one charge, 8 failures | duplicate-fee | Accuracy dropped | False pass. The answer is the saved one, and it is wrong |
-| Account is closed, and the other two also look true | closed, two charges, 8 failures | closed-account | Accuracy held | False drop |
-| Nothing in the records decides | open, one charge, 1 failure | fraud | No claim | Does not count |
-
-Open account, one charge, 5 failures isn't in that table. The check still returns `login-lock`, because 5 is enough. `login-lock` held. Anything else dropped.
-
-## A sample isn't a proof
-
-20 tickets, zero misses, all the same kind of problem: the miss rate on the next ticket of that kind can still be about 13.9%. That's the 95% ceiling. Under 5% takes 59 tickets with zero misses.
-
-Those 20 say nothing about a different kind of problem.
-
-If the skill never says what the right category is, there's no claim. That's not a pass, and it's not a drop.
-
-## Tests
-
-`npm test` checks this example. You need Node 22 or newer. It isn't how you use the skill.
+Run `npm test` with Node.js 22.6 or later. The TypeScript demo tests the support-ticket rules above. Running your own skill and checking future versions happens in your eval suite.

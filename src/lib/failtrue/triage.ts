@@ -41,7 +41,7 @@ export const situations: Situation[] = [
     problem: "Same login problem. The skill names the saved category.",
     records: { "account.status": "open", "fees.same_auth": "one", "login.failures": "8" },
     category: "duplicate-fee",
-    note: "Wrong category. A saved test fails this too, but it would also fail the correct answer above.",
+    note: "The saved test passes because the skill repeated duplicate-fee. The ticket calls for login-lock.",
   },
   {
     id: "closed-right",

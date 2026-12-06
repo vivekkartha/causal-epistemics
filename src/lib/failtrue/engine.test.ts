@@ -51,6 +51,24 @@ test("zero misses in 20 tickets is a 14% ceiling, not a clean skill", () => {
   assert.equal(sampleSizeForCeiling(0.05), 59)
 })
 
+test("sample calculations reject invalid probabilities", () => {
+  for (const invalid of [-0.1, 0, 1, 1.1, NaN]) {
+    assert.throws(() => missCeilingIfNoneWrong(20, invalid), /confidence/)
+    assert.throws(() => sampleSizeForCeiling(0.05, invalid), /confidence/)
+    assert.throws(() => sampleSizeForCeiling(invalid), /targetRate/)
+  }
+})
+
+test("a saved test correctly rejects an answer when the saved category fits the ticket", () => {
+  const scored = scoreMemorized(
+    "duplicate-fee",
+    { "account.status": "open", "fees.same_auth": "two", "login.failures": "0" },
+    "fraud",
+  )
+  assert.equal(scored.title, "Correct rejection")
+  assert.equal(scored.counts, true)
+})
+
 test("a saved test that fails a wrong third category did not detect the error", () => {
   const scored = scoreMemorized(
     "duplicate-fee",

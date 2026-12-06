@@ -68,46 +68,49 @@ export function scoreMemorized(expected: string, records: Records, category: str
   title: string
   detail: string
 } {
-  const rule = scoreRule(records, category)
+  const decision = decide(records)
   const matchesSaved = category === expected
-  if (rule.verdict === "no-claim") {
+  if (decision.status === "undetermined") {
     return {
       counts: false,
       title: "Does not count",
       detail: `The saved test ${matchesSaved ? "passes" : "fails"} because the answer ${matchesSaved ? "is" : "is not"} ${expected}. The rule makes no claim here, so the saved test is not a result.`,
     }
   }
-  if (matchesSaved && rule.verdict === "held") {
+  const matchesRule = category === decision.category
+  if (matchesSaved && matchesRule) {
     return {
       counts: false,
       title: "Agrees, by accident",
       detail: `The saved answer is ${expected}, and the rule agrees on this ticket. That does not mean the saved answer works on the next kind of problem.`,
     }
   }
-  if (matchesSaved && rule.verdict === "dropped") {
+  if (matchesSaved) {
     return {
       counts: false,
       title: "False pass",
       detail: `The saved test passes because the answer is ${expected}. The rule says ${category} is wrong for these records.`,
     }
   }
-  if (!matchesSaved && rule.verdict === "held") {
+  if (matchesRule) {
     return {
       counts: false,
       title: "False drop",
       detail: `The saved test fails because the answer is not ${expected}. The answer matches the rule for this problem.`,
     }
   }
+  if (expected === decision.category) {
+    return {
+      counts: true,
+      title: "Correct rejection",
+      detail: `The saved test expects ${expected}, which is the correct category for these records. It correctly rejects ${category}.`,
+    }
+  }
   return {
     counts: false,
     title: "Flagged for the wrong reason",
-    detail: `The saved test fails because the answer is not ${expected}. It would fail a correct ${ruleSays(records)} the same way. It did not detect this error.`,
+    detail: `The saved test fails because the answer is not ${expected}. It would fail a correct ${decision.category} the same way. It did not detect this error.`,
   }
-}
-
-function ruleSays(records: Records): string {
-  const decision = decide(records)
-  return decision.status === "decided" ? decision.category : "undetermined"
 }
 
 /**
@@ -116,13 +119,14 @@ function ruleSays(records: Records): string {
  */
 export function missCeilingIfNoneWrong(n: number, confidence = 0.95): number {
   if (!Number.isInteger(n) || n < 1) throw new Error("n must be a positive integer")
-  if (confidence <= 0 || confidence >= 1) throw new Error("confidence must be between 0 and 1")
+  if (!(confidence > 0 && confidence < 1)) throw new Error("confidence must be between 0 and 1")
   const alpha = 1 - confidence
   return 1 - alpha ** (1 / n)
 }
 
 export function sampleSizeForCeiling(targetRate: number, confidence = 0.95): number {
-  if (targetRate <= 0 || targetRate >= 1) throw new Error("targetRate must be between 0 and 1")
+  if (!(targetRate > 0 && targetRate < 1)) throw new Error("targetRate must be between 0 and 1")
+  if (!(confidence > 0 && confidence < 1)) throw new Error("confidence must be between 0 and 1")
   const alpha = 1 - confidence
   return Math.ceil(Math.log(alpha) / Math.log(1 - targetRate))
 }
