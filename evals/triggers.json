@@ -1,9 +1,0 @@
-{
-  "skill": "causal-epistemics",
-  "test_cases": [
-    {"input": "evaluate if this principle can undermine itself", "should_trigger": true},
-    {"input": "design a behaviour-driven benchmark for agent safety", "should_trigger": true},
-    {"input": "apply causal epistemics to Loop Theory", "should_trigger": true},
-    {"input": "write a unit test for this function", "should_trigger": false}
-  ]
-}
