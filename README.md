@@ -1,21 +1,40 @@
 # Causal epistemics
 
-Replace `decide` in [src/lib/failtrue/engine.ts](src/lib/failtrue/engine.ts) with your real rule. Don't add a list of expected answers.
+This is a skill you install in Claude Code, Codex, or Cursor. It checks whether a skill is still right when the problem changes.
 
-A saved answer can't tell you if a skill is still right when the problem changes. You need a rule you can run on the records. The skill dropped in accuracy when its category and that rule disagree. A problem you never wrote down is still decided, as long as a rule fires. If no rule fires, there's no verdict — that's not a pass, and it's not a drop.
+A saved answer can't do that. You need a rule you can run on the records. The skill dropped in accuracy when its category and that rule disagree. A problem you never wrote down is still decided, as long as a rule fires. If no rule fires, there's no verdict — that's not a pass, and it's not a drop.
+
+## Install
+
+The folder has to be named `causal-epistemics`, and `SKILL.md` has to sit directly inside it. One extra nested folder and the agent won't see it. Start a new session after you install it. A new message in the old session isn't enough.
+
+Claude Code, every project:
+
+```
+git clone https://github.com/vivekkartha/causal-epistemics.git ~/.claude/skills/causal-epistemics
+```
+
+Claude Code, one project: put this repo at `.claude/skills/causal-epistemics`.
+
+Codex, Cursor, and Gemini CLI: clone it to `~/.agents/skills/causal-epistemics`. Cursor also reads `.claude/skills/` and `.cursor/skills/`.
+
+In the new session you can ask for it with `/causal-epistemics`, or just ask whether a skill dropped in accuracy. The agent reads the description and loads it when the question matches.
+
+## What you change
+
+Replace `decide` in [src/lib/failtrue/engine.ts](src/lib/failtrue/engine.ts) with your real rule. Don't add a list of expected answers.
 
 Here's what a saved answer gets wrong. The test only accepts `duplicate-fee`. The skill correctly says `login-lock`. The test calls that a failure. The skill didn't get worse. The test never knew about any other problem.
 
 The rule below is a stand-in for a skill called `triage-member-issue`. It isn't your work skill.
 
-This page covers six things:
+This page covers five things:
 
 - the rule
 - how a ticket is scored
 - five tickets
 - what a pile of old tickets can tell you
-- how to run it
-- what it doesn't show
+- how to run it, and what it doesn't show
 
 Let's take each in turn.
 
